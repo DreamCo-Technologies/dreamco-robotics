@@ -3,7 +3,7 @@
   "contract_status": "specification_only",
   "repository": "DreamCo-Technologies/dreamco-robotics",
   "coordinator": "DreamCo-Technologies/Dreamcobots",
-  "capability_id": "robotics.kinematics_simulation",
+  "capability_id": "robotics.python.kinematics_simulation",
   "discovery": {
     "mode": "read_only_manifest",
     "code_execution_during_discovery": false
