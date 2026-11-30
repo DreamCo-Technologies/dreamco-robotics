@@ -1,0 +1,5 @@
+[project]
+name = "dreamco-robotics"
+version = "0.1.0"
+description = "Offline robotics kinematics and motion safety simulation"
+requires-python = ">=3.10"
