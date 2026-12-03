@@ -1,0 +1,56 @@
+{
+  "schema": "dreamco.specialist_capability_manifest.v1",
+  "manifest_version": "1.0.0",
+  "repository": "DreamCo-Technologies/dreamco-robotics",
+  "name": "dreamco-robotics",
+  "capability_id": "dreamco.robotics",
+  "domain": "robotics",
+  "summary": "Pure software robotics primitives for differential-drive kinematics and wheel-speed safety envelopes; no actuator or physical robot control is exposed.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
+  "integration": {
+    "orchestrator": "DreamCo-Technologies/Dreamcobots",
+    "orchestrator_component": "Buddy OS / CommandCore",
+    "orchestration_owner": "Dreamcobots",
+    "local_orchestration": false,
+    "routing_contract": "dreamco.specialist_task.v1",
+    "result_contract": "dreamco.specialist_result.v1",
+    "contract_status": "pending",
+    "entrypoints": [
+      "src/dreamco_robotics/kinematics.py"
+    ],
+    "supported_operations": [
+      "differential_drive_kinematics",
+      "wheel_speed_safety_envelope"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "dreamco.robotics",
+      "description": "Differential-drive kinematics; Wheel-speed safety envelope",
+      "status": "implemented",
+      "evidence_refs": [
+        "src/dreamco_robotics/kinematics.py",
+        "tests/test_kinematics.py",
+        "tests/test_planning.py"
+      ]
+    }
+  ],
+  "security": {
+    "data_classification": "unclassified_until_review",
+    "policy_check_required": true,
+    "secrets": "never_commit_or_return_to_orchestrator",
+    "external_side_effects": "disabled_until_explicit_approval",
+    "paid_execution": "disabled_without_per_request_approval"
+  },
+  "verification": {
+    "runtime_verified": false,
+    "tests": [
+      "tests/test_kinematics.py",
+      "tests/test_planning.py"
+    ],
+    "benchmarks": [],
+    "last_verified_commit": null
+  },
+  "notes": "Local robotics mathematics and safety-envelope code with unit tests is present in the implementation PR. All behavior is pure software/simulation; hardware, actuator commands, telemetry ingestion, and central Buddy dispatch remain disabled pending a reviewed adapter and explicit per-invocation approval."
+}

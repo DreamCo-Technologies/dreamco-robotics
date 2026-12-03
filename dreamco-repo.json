@@ -8,7 +8,7 @@
   "readiness": "review_pending",
   "entrypoint": "src/dreamco_robotics/kinematics.py",
   "capability_ids": [
-    "robotics.python.kinematics_simulation"
+    "dreamco.robotics"
   ],
   "planned_scope": "ROS 2; robot operating systems; motion planning; navigation; perception; robotics simulation.",
   "implemented_capabilities": [
