@@ -5,9 +5,9 @@
   "name": "dreamco-robotics",
   "capability_id": "dreamco.robotics",
   "domain": "robotics",
-  "summary": "Robotic control, simulation handoff, hardware integration, and physical-system workflows.",
-  "status": "catalogued",
-  "implementation_status": "not_verified",
+  "summary": "Non-actuating grid path planning, path validation, and pure differential-drive kinematics with finite-input and speed-limit checks.",
+  "status": "implemented",
+  "implementation_status": "implemented_unverified",
   "integration": {
     "orchestrator": "DreamCo-Technologies/Dreamcobots",
     "orchestrator_component": "Buddy OS / CommandCore",
@@ -16,14 +16,24 @@
     "routing_contract": "dreamco.specialist_task.v1",
     "result_contract": "dreamco.specialist_result.v1",
     "contract_status": "pending",
-    "entrypoints": [],
-    "supported_operations": []
+    "entrypoints": [
+      "dreamco_robotics.plan_path",
+      "dreamco_robotics.validate_path",
+      "dreamco_robotics.differential_drive",
+      "dreamco_robotics.clamp_wheel_command"
+    ],
+    "supported_operations": [
+      "grid_astar_path_planning",
+      "collision_and_path_validation",
+      "differential_drive_kinematics",
+      "wheel_speed_limit_clamping"
+    ]
   },
   "capabilities": [
     {
       "id": "dreamco.robotics",
-      "description": "Robotic control, simulation handoff, hardware integration, and physical-system workflows.",
-      "status": "catalogued",
+      "description": "Non-actuating path planning and kinematic calculation primitives for simulation and human review.",
+      "status": "implemented",
       "evidence_refs": []
     }
   ],
@@ -40,5 +50,5 @@
     "benchmarks": [],
     "last_verified_commit": null
   },
-  "notes": "Manifest-only federation scaffold. This file does not claim that executable code, provider adapters, runtime endpoints, tests, or production capability are present. Buddy remains the sole orchestrator; implementation and contract tests must be added before routing."
+  "notes": "Pure software planning and kinematics are implemented. Runtime verification remains false. No ROS2 adapter, robot connection, actuator command, or physical control is implemented or enabled; any future hardware path requires independent safety certification and explicit approval."
 }
