@@ -22,3 +22,8 @@ python -m unittest discover -s tests -v
 ```
 
 Buddy mission envelopes use HMAC-SHA256. Supply the key through an approved secret manager; never commit keys or include them in evidence artifacts.
+
+
+## Differential-drive kinematics
+
+The package also computes left/right wheel velocity candidates from linear/angular velocity and wheel-base inputs, rejects non-finite or invalid geometry, checks declared speed limits, and can proportionally clamp a candidate command. These are calculations only: the library does not transmit commands or control a robot.
