@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.1",
+  "repository": "DreamCo-Technologies/dreamco-robotics",
+  "capability_domain": "Non-actuating robotics grid planning, collision/path validation, differential-drive kinematics, and wheel-speed limit checks.",
+  "implementation_language": "python",
+  "version": "0.2.0",
+  "status": "implemented_unverified",
+  "readiness": "review_pending",
+  "entrypoints": [
+    "dreamco_robotics.Grid",
+    "dreamco_robotics.plan_path",
+    "dreamco_robotics.validate_path",
+    "dreamco_robotics.differential_drive",
+    "dreamco_robotics.clamp_wheel_command"
+  ],
+  "capability_ids": [
+    "dreamco.robotics"
+  ],
+  "implemented_capabilities": [
+    "Bounded grid-based A* path planning",
+    "Obstacle and path-contiguity validation",
+    "Differential-drive kinematics",
+    "Wheel-speed limit checks and proportional clamp",
+    "Human approval required; no actuation"
+  ],
+  "buddy_integration": {
+    "discovery": "read-only manifest discovery; do not execute repository code during discovery",
+    "credentials": "none required for local tests",
+    "execution_mode": "explicit opt-in; simulation only; no hardware, cloud deployment, or production writes",
+    "adapter_available": false
+  },
+  "validation": {
+    "build_system": "Python package",
+    "test_runner": "unittest",
+    "unit_tests": "defined; exact-head CI verification required",
+    "security_posture": "least-privilege GitHub Actions token; no secrets in CI",
+    "promotion_requires": [
+      "passing exact-head CI",
+      "domain owner review",
+      "simulation sandbox evidence",
+      "approved immutable commit SHA",
+      "independent safety certification before any physical integration"
+    ]
+  }
+}
