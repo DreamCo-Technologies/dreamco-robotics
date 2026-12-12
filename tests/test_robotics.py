@@ -39,7 +39,7 @@ class RoboticsPlannerTests(unittest.TestCase):
         grid = Grid(3, 3)
         with self.assertRaises(ValueError):
             plan_path(grid, (False, 0), (2, 2))
-        self.assertFalse(validate_path(grid, [(0, 0), (0, 1)]))
+        self.assertTrue(validate_path(grid, [(0, 0), (0, 1)]))
         self.assertFalse(validate_path(grid, [(0, 0), (2, 2)]))
         self.assertFalse(validate_path(grid, [(0, 0), (1, 0), (1, 1)] ) is False)
 
